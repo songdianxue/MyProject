@@ -1,0 +1,45 @@
+GitHub 直达小工具 — 使用说明
+================================
+
+【这是什么】
+一个单文件 Windows 小程序（约 14 KB），通过给 GitHub 相关域名挑选连通最快的
+IP 并写入本机 hosts，改善 GitHub 打不开、页面加载慢、Release / Raw 下载慢的
+问题。不安装后台服务、不驻留进程、不收集任何信息。
+
+【运行环境】
+Windows 10 / 11（系统自带 .NET Framework 4，无需另装运行时）。
+
+【使用步骤】
+1. 双击运行 “GitHub直达小工具.exe”（修改 hosts 需要管理员权限；若未提权，
+   点“一键加速”时会自动弹出 UAC 授权窗口，同意即可）。
+2. 点 “一键加速”：程序会对候选 IP 做 TCP 443 延迟测试，自动选最快的写入
+   hosts，并刷新 DNS 缓存。日志框会显示选中的 IP 与延迟。
+3. 点 “打开 GitHub”：用默认浏览器直接访问 github.com。
+4. 需要恢复原样时，点 “还原 hosts”：程序会只移除本工具写入的段落，
+   你原有的 hosts 条目（含公司安全软件写入的内容）一律保留不动。
+
+【安全与兜底】
+- 首次写入前会自动把原始 hosts 备份为 hosts.ghfast.bak（与 hosts 同目录）。
+- 加速段落用独立标记包裹，还原时按标记精确删除，不影响其他配置。
+- 若候选 IP 全部不可达，程序不会写入任何内容，并在日志中提示。
+
+【源代码与重新编译】
+- GitHubFast.cs 为完整 C# 源代码（.NET Framework 4，C# 5 兼容）。
+- 编译命令（系统自带编译器）：
+  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+    /target:winexe /codepage:65001 /platform:anycpu /nologo
+    /out:GitHubFast.exe
+    /reference:System.dll /reference:System.Windows.Forms.dll
+    /reference:System.Drawing.dll GitHubFast.cs
+
+【常见问题】
+- 点加速后浏览器仍打不开：先确认已在 UAC 窗口点了“是”；然后关闭浏览器
+  重新打开，或重启一次电脑。
+- 公司网络有代理 / 安全网关拦截：hosts 方式可能被网关接管，请联系网管。
+- 想手动查看：hosts 文件位于 C:\Windows\System32\drivers\etc\hosts。
+
+【文件清单】
+- GitHub直达小工具.exe   可直接运行的程序（中文文件名副本）
+- GitHubFast.exe         同一程序的英文文件名版本
+- GitHubFast.cs           完整源代码，可自行编译审查
+- 使用说明.txt            本说明
